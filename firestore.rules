@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users can read/write their own user document
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Properties are readable by all authenticated users
+    match /properties/{propertyId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && validatePropertyData();
+      allow update, delete: if request.auth != null && 
+        (resource.data.ownerId == request.auth.uid || isAdmin());
+    }
+    
+    // Payments are only accessible by the tenant, owner, or admin
+    match /payments/{paymentId} {
+      allow read, write: if request.auth != null && 
+        (resource.data.tenantId == request.auth.uid || 
+         resource.data.ownerId == request.auth.uid || 
+         isAdmin());
+    }
+    
+    // Service bookings
+    match /serviceBookings/{bookingId} {
+      allow read, write: if request.auth != null && 
+        (resource.data.userId == request.auth.uid || isAdmin());
+    }
+    
+    // Notifications
+    match /notifications/{notificationId} {
+      allow read: if request.auth != null && 
+        resource.data.userId == request.auth.uid;
+      allow write: if isAdmin();
+    }
+    
+    // Helper functions
+    function validatePropertyData() {
+      return request.resource.data.keys().hasAll(['title', 'description', 'rent', 'location']) &&
+             request.resource.data.ownerId == request.auth.uid;
+    }
+    
+    function isAdmin() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+  }
+}

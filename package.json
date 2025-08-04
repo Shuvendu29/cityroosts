@@ -1,0 +1,43 @@
+{
+  "name": "cityroosts",
+  "version": "1.0.0",
+  "description": "Multi-platform house rental application with Firebase and Google Cloud",
+  "main": "index.js",
+  "scripts": {
+    "setup": "npm run setup:web && npm run setup:backend",
+    "setup:web": "cd web && npm install",
+    "setup:backend": "cd backend && npm install",
+    "dev:web": "cd web && npm start",
+    "dev:backend": "cd backend && npm run serve",
+    "build:web": "cd web && npm run build",
+    "deploy:web": "cd web && npm run deploy",
+    "deploy:backend": "cd backend && npm run deploy",
+    "flutter:setup": "cd mobile && flutter pub get",
+    "flutter:run": "cd mobile && flutter run",
+    "flutter:build:android": "cd mobile && flutter build apk",
+    "flutter:build:ios": "cd mobile && flutter build ios"
+  },
+  "keywords": [
+    "house-rental",
+    "flutter",
+    "react",
+    "firebase",
+    "google-cloud",
+    "mobile-app",
+    "web-app"
+  ],
+  "author": "CityRoosts Team",
+  "license": "MIT",
+  "workspaces": [
+    "web",
+    "backend",
+    "shared"
+  ],
+  "devDependencies": {
+    "@craco/craco": "^7.1.0"
+  },
+  "dependencies": {
+    "firebase": "^12.0.0",
+    "firebase-admin": "^13.4.0"
+  }
+}

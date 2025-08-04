@@ -1,0 +1,7 @@
+src/pages/HomeClean.tsx
+src/pages/HomePageNew.tsx
+src/pages/LoginPageClean.tsx
+src/pages/LoginPageFixed.tsx
+src/pages/LoginPageNew.tsx
+**/*.backup
+**/*.disabled

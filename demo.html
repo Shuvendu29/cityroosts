@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityRoosts - Development Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        .logo {
+            width: 150px;
+            height: auto;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .status {
+            background: #e8f5e8;
+            border: 1px solid #4caf50;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .status h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        .features {
+            text-align: left;
+            margin: 20px 0;
+        }
+        
+        .features ul {
+            list-style: none;
+        }
+        
+        .features li {
+            padding: 8px 0;
+            color: #555;
+        }
+        
+        .features li:before {
+            content: "✅ ";
+            margin-right: 10px;
+        }
+        
+        .next-steps {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        .next-steps h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .btn {
+            background: #2196f3;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 10px;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #1976d2;
+        }
+        
+        .code {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="logo.png" alt="CityRoosts Logo" class="logo" onerror="this.style.display='none'">
+        
+        <h1>🏠 CityRoosts</h1>
+        <p class="subtitle">Multi-Platform House Rental Application</p>
+        
+        <div class="status">
+            <h3>🎉 Development Environment Ready!</h3>
+            <p>Your authentication system is fully implemented and ready to use.</p>
+        </div>
+        
+        <div class="features">
+            <h3>✅ What's Working:</h3>
+            <ul>
+                <li>User Authentication (Email, Google, Facebook)</li>
+                <li>Role-based Access (Tenant/Owner/Admin)</li>
+                <li>Responsive Web Interface</li>
+                <li>Flutter Mobile App Structure</li>
+                <li>Firebase Backend Integration</li>
+                <li>Security Rules & Data Protection</li>
+            </ul>
+        </div>
+        
+        <div class="next-steps">
+            <h3>🚀 Next Steps:</h3>
+            <p><strong>1. Configure Firebase:</strong></p>
+            <div class="code">Follow FIREBASE_SETUP.md guide</div>
+            
+            <p><strong>2. Start Development:</strong></p>
+            <div class="code">cd web && npm start</div>
+            
+            <p><strong>3. Mobile App:</strong></p>
+            <div class="code">cd mobile && flutter run</div>
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <button class="btn" onclick="openFirebaseConsole()">Open Firebase Console</button>
+            <button class="btn" onclick="openDocs()">View Documentation</button>
+        </div>
+        
+        <div style="margin-top: 20px; font-size: 0.9rem; color: #666;">
+            <p>🔥 Ready to implement Property Management, Razorpay Payments, and WhatsApp Messaging!</p>
+        </div>
+    </div>
+
+    <script>
+        function openFirebaseConsole() {
+            window.open('https://console.firebase.google.com/', '_blank');
+        }
+        
+        function openDocs() {
+            alert('📚 Documentation available in:\n\n' +
+                  '• FIREBASE_SETUP.md\n' +
+                  '• AUTHENTICATION_COMPLETE.md\n' +
+                  '• QUICK_START.md\n' +
+                  '• README.md');
+        }
+        
+        // Auto-refresh to check if React server is running
+        function checkReactServer() {
+            fetch('http://localhost:3000')
+                .then(() => {
+                    document.body.innerHTML = '<div style="text-align:center;padding:50px;"><h1>🎉 Redirecting to React App...</h1></div>';
+                    setTimeout(() => {
+                        window.location.href = 'http://localhost:3000';
+                    }, 2000);
+                })
+                .catch(() => {
+                    // React server not ready yet
+                });
+        }
+        
+        // Check every 5 seconds if React server is running
+        setInterval(checkReactServer, 5000);
+    </script>
+</body>
+</html>
