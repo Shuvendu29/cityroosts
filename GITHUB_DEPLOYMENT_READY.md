@@ -26,8 +26,8 @@ Your CityRoosts project is now fully prepared for GitHub and cloud deployment wi
 ### 1. Create GitHub Repository
 ```bash
 # Go to GitHub.com and create a new repository named 'cityroosts'
-# Then run these commands:
-git remote add origin https://github.com/YOUR_USERNAME/cityroosts.git
+# The remote is already configured for: https://github.com/Shuvendu29/cityroosts.git
+# Just run these commands to push:
 git branch -M main
 git push -u origin main
 ```
